@@ -1,20 +1,88 @@
-# Ornithopter flight demo
-A Dune-inspired browser graphics and assisted-flight study using vanilla JavaScript, WebGL 2 and GLSL. No backend or build dependencies.
+# Ornithopter — Arrakis Flight Demo
 
-## Run
-From this directory run `python3 -m http.server 8000` and open `http://localhost:8000`. Do not double-click index.html: modules and binary assets require HTTP. Use a desktop browser with WebGL 2.
+An interactive, Dune-inspired 3D flight simulation that lets you pilot an ornithopter across the desert of Arrakis, explore the landscape from cockpit and chase cameras, and encounter moving sandworms. Built with native WebGL 2, GLSL and vanilla JavaScript, this project explores real-time computer graphics, flight simulation and predictive obstacle avoidance without an external game engine.
 
-## Source
-- `src/main.js`: application, flight simulation, input, cameras and rendering orchestration.
-- `src/shaders.js`: GLSL and shader compilation.
-- `src/scenery.js`: procedural scenery meshes.
-- `src/sandworm.js`: shared worm trajectory and visibility.
-- `src/avoidance.js`: predictive steering and emergency clearance.
-- `assets/craft.bin`: original decoded mesh, eight float32 values per vertex (position, normal, material index, ambient occlusion).
-- `assets/terrain.bin`: original decoded 2048×2048 RGBA texture.
+## Features
 
-## Tests
-`npm test` runs ten dependency-free Node tests for segment distance, direct approaches, high-altitude passes and emergency clearance on all three worm routes. These are isolated tests with flat terrain, not end-to-end flight verification. Browser startup and interactive flight still require verification. Emergency position correction may be visible during extreme encounters. Parked aircraft are outside the assisted-flight scope.
+- Animated aircraft wings, takeoff, landing and folded-wing dives.
+- Real-time desert terrain, lighting and shadows.
+- Cockpit and third-person chase cameras.
+- Interactive flight map with selectable approach locations.
+- Automatic evasive manoeuvres near sandworms.
+- Flight instrumentation and synthesized audio.
 
-## Scope
-Standalone demo, not a game or a validated aerodynamic simulation. No versioned release plan. Dune-inspired fan study; verify asset rights and attribution before public distribution. AI-assisted implementation.
+## Getting started
+
+**Requirements:** Git, Python 3 and a modern desktop browser with WebGL 2 support.
+
+```bash
+git clone https://github.com/priyansh-04/ornithopter.git
+cd ornithopter
+python3 -m http.server 8000
+```
+
+Open **[http://localhost:8000](http://localhost:8000)** in your browser. Wait for the aircraft and terrain to load, then press **R** to start flying. Press **H** to display the controls.
+
+No npm installation, build step, backend or API key is required. Do not open `index.html` directly from the filesystem: modules and binary assets require HTTP. If rendering fails, check that browser hardware acceleration and WebGL 2 are enabled. Press Ctrl+C to stop the server.
+
+## Flight controls
+
+| Key | Action |
+| --- | --- |
+| R | Start / land and stop |
+| W / S | Accelerate / brake |
+| A / D | Bank left / right |
+| Q / E | Yaw left / right |
+| Space / Shift | Climb / descend |
+| V | Cockpit / chase camera |
+| M | Flight map |
+| 4–7 | Jump to an approach |
+| G | Start at 650 m when parked |
+| X | Dive at 120 m or higher / pull out |
+| Mouse drag / wheel | Look around / zoom |
+| 1 / 2 / 3 | Nose / drives / skids |
+| C | Centre camera |
+| F | Toggle interface |
+| P | Pause / resume |
+| H | Toggle controls |
+
+## Technology stack
+
+| Technology | Purpose |
+| --- | --- |
+| HTML5 and CSS3 | Interface |
+| Vanilla JavaScript (ES modules) | Application logic and simulation |
+| WebGL 2 | GPU-accelerated 3D rendering |
+| GLSL | Lighting and shadow shaders |
+| Canvas 2D | Instrumentation and map |
+| Web Audio API | Sound synthesis |
+
+The demo runs entirely on the client, without Three.js, Unity, Unreal Engine or an external physics engine.
+
+## Architecture
+
+The application updates aircraft motion and sandworm trajectories, predicts potential encounters, applies assisted evasive manoeuvres, and renders the resulting scene through a custom WebGL pipeline. The avoidance controller uses moving body segments and predictive steering, with emergency clearance as a fallback.
+
+```text
+ornithopter/
+├── index.html
+├── style.css
+├── src/
+│   ├── main.js       # Flight, cameras, input and rendering
+│   ├── shaders.js    # GPU shaders
+│   ├── scenery.js    # Environment geometry
+│   ├── sandworm.js   # Worm trajectories
+│   └── avoidance.js  # Predictive obstacle avoidance
+├── assets/
+│   ├── craft.bin     # Aircraft mesh
+│   └── terrain.bin   # Terrain texture
+└── tests/            # Automated tests
+```
+
+## Testing
+
+With Node.js installed, run `npm test`. Ten dependency-free tests cover segment distances, direct approaches, high-altitude passes and emergency clearance across three worm routes. These isolated tests use flat terrain and do not guarantee collision-free interactive flight. Extreme encounters may produce visible emergency position corrections; parked aircraft are outside assisted-flight scope.
+
+## About
+
+A standalone computer graphics and simulation showcase, not a full game or a validated aerodynamic simulator. Development was AI-assisted. This unofficial fan study is inspired by Dune and is not affiliated with the franchise. Asset rights and attribution should be verified before redistribution.
