@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ornithopter • Arrakis</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas tabindex="0" id="world" aria-label="Ornithopter flight simulator"></canvas>
+<div id="ui">
+<header><div><small id="mode">ARRAKIS</small><span id="flight"></span><h1>Ornithopter</h1></div><div>
+<button id="map">Arrakis · M</button> <button id="view">Cockpit · V</button> <button id="sound">Audio on</button> <button id="controls">Controls · H</button> <button id="reset">Reset</button></div></header>
+<div id="chart" hidden><article><canvas id="relief" width="560" height="560" aria-label="Arrakis relief map"></canvas><section><small>Arrakis &nbsp; / &nbsp; Flight map</small><h2>Choose an approach</h2><div id="choices"></div><small>Jump to a hover at any site. This restarts the encounter.</small>
+<button id="return">Resume · M</button></section></article></div>
+<div id="help" hidden><b>M</b> Flight map<br>
+<b>4 – 7</b> Jump to an approach<br>
+<small>Flight</small><b>R</b> Start / land and stop<br>
+<b>Space / Shift</b> Climb / descend<br>
+<b>W / S</b> Accelerate / brake<br>
+<b>A / D</b> Bank into turn<br>
+<b>Q / E</b> Yaw<br>
+<small>Folded-wing dive</small><b>G</b> Start at 650 m when parked<br>
+<b>X</b> Dive at 120 m or higher / pull out<br>
+<small>Automatic recovery near terrain</small>
+<small>Automatic evasion near sandworms</small>
+<b>V</b> Cockpit / chase<br>
+<b>Drag</b> Orbit or look around<br>
+<b>Wheel</b> Zoom<br>
+<b>1 / 2 / 3</b> Nose / drives / skids<br>
+<b>C</b> Centre camera<br>
+<b>F</b> Hide / show interface<br>
+<b>P</b> Pause / resume<br>
+<b>H</b> Close controls<br>
+<small>Field bearing appears in flight</small></div>
+<footer><div><div id="activity">
+<button id="start" disabled>Preparing flight</button>
+<button id="practice" hidden>Start at 650 m · G</button>
+<button id="dive" hidden>Dive · X</button></div><span id="hint">Loading terrain</span></div><div id="data"></div></footer></div>
+<script type="module" src="src/main.js"></script>
+</body></html>
