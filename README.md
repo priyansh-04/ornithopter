@@ -2,6 +2,8 @@
 
 An interactive, Dune-inspired 3D flight simulation that lets you pilot an ornithopter across the desert of Arrakis, explore the landscape from cockpit and chase cameras, and encounter moving sandworms. Built with native WebGL 2, GLSL and vanilla JavaScript, this project explores real-time computer graphics, flight simulation and predictive obstacle avoidance without an external game engine.
 
+**[Launch the live demo](https://priyansh-04.github.io/ornithopter/)** — no installation required.
+
 ## Features
 
 - Animated aircraft wings, takeoff, landing and folded-wing dives.
