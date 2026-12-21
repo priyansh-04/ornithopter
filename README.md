@@ -48,6 +48,10 @@ No npm installation, build step, backend or API key is required. Do not open `in
 | P | Pause / resume |
 | H | Toggle controls |
 
+## Mobile controls
+
+Touchscreen devices automatically display two virtual joysticks. Landscape orientation is recommended. The left stick controls throttle and bank; the right stick controls climb/descent and horizontal camera movement. Hold the yaw buttons to rotate, and use the existing Start, Dive, Map and View buttons for flight actions. Pause and Centre are available between the sticks. Desktop keyboard controls remain available. Mobile rendering resolution is capped to reduce GPU load. Physical-device compatibility and performance still require testing.
+
 ## Technology stack
 
 | Technology | Purpose |
