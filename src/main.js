@@ -1,3 +1,4 @@
+import { installTouchControls } from './touch-controls.js';
 import { compileShaders } from './shaders.js';
 import { buildScenery } from './scenery.js';
 import { sites, radii, wormVisible, wormAt } from './sandworm.js';
@@ -417,7 +418,7 @@ async function launch() {
   function showChart(show) {
     chartOpen = show;
     chart.hidden = !show;
-    keys.clear();
+    keys.clear(); touch?.clear();
     drag = null;
     if (show) {
       $('help').hidden = true;
@@ -482,7 +483,9 @@ async function launch() {
     routes.forEach((idx, i) => { const [a, b] = sites[idx]; if (Math.hypot(mx - 280 + a / 6.4, my - 280 + b / 6.4) < 22)
       visit(i); });
   };
-  const keys = new Set(), key = k => Number(keys.has(k));
+  const keys = new Set();
+  let touch;
+  const key = k => Math.max(Number(keys.has(k)), touch?.value(k) || 0);
   let depart = 0, clearance = 0, focus = [0, .32, -1.17], x, z, alt, yaw, pitch, roll, speed, engine, power, phase, clock, climb, paused, pilot, orbit, elev, zoom, head, lookUp, focal, drag, follow, manual, muted = false;
 
   function center() {
@@ -514,7 +517,7 @@ async function launch() {
     x = z = alt = yaw = pitch = roll = speed = engine = power = phase = clock = climb = 0;
     paused = pilot = false;
     follow = true;
-    keys.clear();
+    keys.clear(); touch?.clear();
     $('start').disabled = false;
     $('start').hidden = false;
     $('start').textContent = 'Start engine  R';
@@ -608,6 +611,14 @@ async function launch() {
     KeyP: () => { paused = !paused; },
     KeyF: () => { $('ui').hidden = !$('ui').hidden; }
   };
+  touch = installTouchControls({
+    blocked: () => chartOpen || !$('help').hidden || $('ui').hidden,
+    action: code => actions[code]?.(),
+    look: delta => {
+      if (pilot) head = clamp(head + delta, -2.20, 2.20);
+      else { manual = true; orbit += delta; }
+    }
+  });
   addEventListener('keydown', e => {
     if (e.metaKey || e.altKey)
       return;
@@ -625,7 +636,7 @@ async function launch() {
     }
   });
   addEventListener('keyup', e => keys.delete(e.code));
-  addEventListener('blur', () => { keys.clear(); drag = null; if (sound)
+  addEventListener('blur', () => { keys.clear(); touch?.clear(); drag = null; if (sound)
     sound.ctx.suspend(); });
   addEventListener('focus', () => sound?.ctx.resume());
   canvas.onpointerdown = e => { canvas.setPointerCapture(e.pointerId); drag = [e.clientX, e.clientY]; };
@@ -1173,7 +1184,7 @@ async function launch() {
       for (let i = 0; i < steps; i++)
         physics(dt / steps);
     }
-    const d = Math.min(devicePixelRatio, 1.7, 2200 / canvas.clientWidth);
+    const d = Math.min(devicePixelRatio, matchMedia('(any-pointer: coarse)').matches ? 1.25 : 1.7, 2200 / canvas.clientWidth);
     let w = Math.round(canvas.clientWidth * d), h = Math.round(canvas.clientHeight * d);
     if (w !== canvas.width || h !== canvas.height) {
       canvas.width = w;
