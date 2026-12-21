@@ -72,3 +72,27 @@ footer>div:first-child { max-width:46%}
 
 #flight.evading  {  color: #ffce81;  text-shadow: 0 1px 6px #221509;  }
 
+
+#touch-flight { display:none }
+@media (any-pointer:coarse) {
+  #touch-flight:not([hidden]) { display:block; position:absolute; inset:0; pointer-events:none; z-index:2 }
+  .touch-stick { position:absolute; bottom: max(12px,env(safe-area-inset-bottom)); width:clamp(92px,23vh,145px); aspect-ratio:1; border:1px solid #fff3d988; border-radius:50%; background:#17171688; pointer-events:auto; touch-action:none; user-select:none; display:grid; place-items:center }
+  .touch-stick[data-stick=flight] { left:max(12px,env(safe-area-inset-left)) }
+  .touch-stick[data-stick=height] { right:max(12px,env(safe-area-inset-right)) }
+  .touch-stick i { width:38%; aspect-ratio:1; border-radius:50%; background:#ead4a5aa; border:1px solid #fff3d9; pointer-events:none }
+  .touch-stick span { position:absolute; top:9%; font:9px monospace; pointer-events:none }
+  .touch-yaw { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); display:grid; grid-template-columns:repeat(2,auto); gap:4px }
+  .touch-yaw button { min-height:34px; touch-action:none; user-select:none; padding:5px 9px; margin:0 }
+  footer { bottom:calc(clamp(92px,23vh,145px) + 22px); align-items:end }
+  #hint { font-size:9px; max-width:36vw }
+  #data { font-size:10px; line-height:1.3 }
+  header { top:8px; align-items:start }
+  header button { padding:7px; font-size:10px }
+  #help { z-index:4 }
+  #ui:has(#chart:not([hidden])) #touch-flight, #ui:has(#help:not([hidden])) #touch-flight { display:none }
+}
+@media (any-pointer:coarse) and (orientation:portrait) {
+  .touch-stick { width:clamp(95px,28vw,145px) }
+  footer { bottom:calc(clamp(95px,28vw,145px) + 70px) }
+  .touch-yaw { bottom:calc(clamp(95px,28vw,145px) + 15px); grid-template-columns:repeat(4,auto) }
+}
